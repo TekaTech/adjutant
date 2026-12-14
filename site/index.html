@@ -198,6 +198,7 @@
       <a href="#rules">Rules</a>
       <a href="#run">A run</a>
       <a href="#objects">Objects</a>
+      <a href="#yours">Yours</a>
       <a href="#growth">Growth</a>
     </div>
   </div>
@@ -375,6 +376,44 @@
       <div class="obj"><span class="nm">Stage</span><span class="ds">The decisions that are live, given the prerequisites that exist. Inferred, never chosen.</span><span class="pt">post/stages.yaml</span></div>
       <div class="obj"><span class="nm">Record</span><span class="ds">The durable unit of work. One per opportunity, carrying its blockers and its history.</span><span class="pt">out/records/</span></div>
       <div class="obj"><span class="nm">Brief</span><span class="ds">What changed since you last looked. Reports change, never a full state dump.</span><span class="pt">rendered</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bring your own industry ===== -->
+<section id="yours">
+  <div class="wrap">
+    <p class="eyebrow">Bring your own industry</p>
+    <h2>Neither example is your business.</h2>
+    <p class="lede">The objects don't change — six of them, in every industry. What changes is which decisions you make and which facts they hang on. Two commands turn a blank directory into a post that already runs: every pantry row marked <em>absent</em>, so the first thing you meet is the discipline rather than a demo.</p>
+
+    <div class="term reveal">
+      <div class="term-bar">
+        <span class="dot" style="background:#3b3b3b"></span>
+        <span class="dot" style="background:#3b3b3b"></span>
+        <span class="dot" style="background:#3b3b3b"></span>
+        <span class="term-title">python -m adjutant new acme examples/acme</span>
+      </div>
+<pre><span class="a">$</span> python -m adjutant new acme examples/acme --title "Acme Regional PM"
+wrote 6 files to examples/acme
+
+<span class="a">$</span> python -m adjutant validate examples/acme
+  warning  D1: `act` authority on a low-reversibility decision — consider `ask`
+<span class="w">0 errors, 1 warning</span>
+
+<span class="a">$</span> python examples/acme/run.py
+<span class="w">Acme Regional PM</span>
+SG   1/4 usable   stale 0   <span class="r">absent 3</span>
+   reg.requirements      <span class="a">unlocks D3</span>   <span class="d">read it from the issuing authority, then date it</span>
+
+  SG  D3  <span class="r">REFUSE</span>  <span class="d">- no source for reg.requirements</span>
+<span class="d">pantry rows no decision asks for: 0</span></pre>
+    </div>
+
+    <div class="annot reveal">
+      <div><b>Scaffold</b><span>Six files, three decisions, two markets. It runs before you understand it — which is the fastest way to understand it.</span></div>
+      <div><b>Validate</b><span>Refuses what a newcomer cannot see: a decision with no required facts, an absence with no note, a row no decision asks for.</span></div>
+      <div><b>Translate</b><span>Same shape in every trade. An importer's gate is certification; a roaster's is phytosanitary; a SaaS team's is data residency.</span></div>
     </div>
   </div>
 </section>

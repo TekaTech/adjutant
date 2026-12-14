@@ -14,6 +14,39 @@ Python.
 
 ---
 
+## [0.4.0] — 2026-12-14
+
+Bring-your-own-industry. The framework was already domain-free; this is the path
+for anyone who is not in the trade the examples happen to cover.
+
+### Added
+
+- `python -m adjutant new <id> <dir>` — writes a post that already runs: three
+  decisions, two markets, and every pantry row marked `absent` on purpose. The
+  first run refuses, which is the point.
+- `python -m adjutant validate <dir>` — structural checks before the post
+  decides anything: a decision with no required facts, an unknown gate or
+  authority, a stage making an unknown decision live, an `absent` row with no
+  note, a non-ISO date, a pantry row no decision asks for (rule 02). Errors exit
+  non-zero, so it belongs in CI.
+- `docs/AUTHORING.md` — the industry translation table, how to write a fact, the
+  five ways people get it wrong, a worked conversion from a generic compliance
+  decision to a specific one, and a pre-flight checklist.
+- Console script `adjutant` (`pip install -e .`), so the two commands work
+  without `python -m`.
+
+### Changed
+
+- The domain-free check now matches whole words rather than substrings, so
+  `ImportError` is no longer mistaken for an industry term — and `cli.py` lost
+  three words that had no business in a neutral scaffolder.
+- `tests/check.py` grew to eight checks; the eighth scaffolds a post into a
+  temporary directory, validates it, runs it, and asserts the fresh post refuses
+  on its first run.
+- Both intro pages gained a "make it yours" section with the two commands.
+
+---
+
 ## [0.3.0] — 2026-12-14
 
 Documentation and compliance release. No behaviour change to the gates.

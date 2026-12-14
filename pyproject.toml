@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adjutant"
-version = "0.3.0"
+version = "0.4.0"
 description = "A framework for AI task-force agents: decisions as the axiom, authority bounded by consequence, and preparation before computation."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -36,6 +36,9 @@ Repository = "https://github.com/TekaTech/adjutant"
 Issues = "https://github.com/TekaTech/adjutant/issues"
 Changelog = "https://github.com/TekaTech/adjutant/blob/main/CHANGELOG.md"
 Documentation = "https://github.com/TekaTech/adjutant/blob/main/docs/OPERATING.md"
+
+[project.scripts]
+adjutant = "adjutant.cli:main"
 
 [tool.setuptools]
 packages = ["adjutant"]

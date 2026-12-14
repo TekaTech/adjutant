@@ -361,6 +361,36 @@ python examples/distributor/run.py    <span class="m"># same runtime, different 
 python tests/check.py                 <span class="m"># the claims, enforced</span></code></pre>
       <p>Run the winery example twice. The second run must say <code>no change worth your attention</code>.</p>
 
+      <hr>
+
+      <h2>Make it yours</h2>
+      <p>Neither example is your business. The objects never change; the decisions and the facts do. Two commands turn a blank directory into a post that already runs — with every pantry row marked <code>absent</code>, so the first thing you meet is the discipline rather than a demo.</p>
+
+<pre><code><span class="b">$</span> python -m adjutant new acme examples/acme --title "Acme Regional PM" --markets "SG,HK"
+<span class="b">$</span> python -m adjutant validate examples/acme
+<span class="b">$</span> python examples/acme/run.py
+
+Acme Regional PM
+  SG   1/4 usable   stale 0   <span class="r">absent 3</span>
+     reg.requirements    <span class="y">unlocks D3</span>   <span class="m">read the requirements from the issuing authority</span>
+
+<span class="m">  SG  D3  </span><span class="r">REFUSE</span><span class="m">  - no source for reg.requirements</span>
+<span class="m">pantry rows no decision asks for: 0</span></code></pre>
+
+      <p>The same shape, in any industry — only the ingredients move:</p>
+      <table>
+        <thead><tr><th>Industry</th><th>A recurring decision</th><th>The gate that must refuse</th></tr></thead>
+        <tbody>
+          <tr><td>Importer / distributor</td><td>which market first</td><td>product certification</td></tr>
+          <tr><td>Food &amp; beverage</td><td>which market, which label</td><td>label approval</td></tr>
+          <tr><td>SaaS</td><td>which segment to price into</td><td>data residency / subprocessor terms</td></tr>
+          <tr><td>Professional services</td><td>which engagement to bid</td><td>independence / conflict</td></tr>
+          <tr><td>Pharma / med device</td><td>which market, which pathway</td><td>registration</td></tr>
+        </tbody>
+      </table>
+
+      <p><code>validate</code> refuses what a newcomer cannot see: a decision with no required facts, an absence with no note describing the hole, a pantry row no decision asks for. Errors exit non-zero, so it belongs in CI next to <code>tests/check.py</code>.</p>
+
       <div class="callout">
         <b>Not legal, tax, or customs advice.</b> Every figure is a dated claim from a named authority — re-verify before commercial use. MIT licence, without warranty of any kind.
       </div>
@@ -403,6 +433,7 @@ python tests/check.py                 <span class="m"># the claims, enforced</sp
 
     <h2 style="margin-top:28px">Read next</h2>
     <div class="desc" style="font-size:13px">
+      <p style="margin:0 0 8px"><a href="https://github.com/TekaTech/adjutant/blob/main/docs/AUTHORING.md">Bring your own industry</a> — scaffold, fact rules, a worked conversion</p>
       <p style="margin:0 0 8px"><a href="https://github.com/TekaTech/adjutant/blob/main/docs/OPERATING.md">Operating manual</a> — cycle, authority, cadence, audit</p>
       <p style="margin:0 0 8px"><a href="https://github.com/TekaTech/adjutant/blob/main/docs/PROVENANCE.md">Provenance</a> — every figure and its authority</p>
       <p style="margin:0 0 8px"><a href="https://github.com/TekaTech/adjutant/blob/main/docs/COMPLIANCE.md">Compliance</a> — claims, licences, legal use</p>

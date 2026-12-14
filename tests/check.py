@@ -7,8 +7,11 @@ README is no longer true, and the build should say so.
 from __future__ import annotations
 
 import os
+import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -36,6 +39,7 @@ REQUIRED = (
     "pyproject.toml",
     "requirements.txt",
     "docs/OPERATING.md",
+    "docs/AUTHORING.md",
     "docs/COMPLIANCE.md",
     "docs/PROVENANCE.md",
     "spec/00-rules.md",
@@ -77,12 +81,13 @@ def run(example: str) -> str:
 
 @check("runtime is domain-free")
 def runtime_is_domain_free() -> str:
+    # Word boundaries, so `ImportError` is not mistaken for an industry word.
+    pattern = re.compile(r"\b(" + "|".join(FORBIDDEN) + r")\b", re.IGNORECASE)
     hits = []
     for path in sorted((ROOT / "adjutant").glob("*.py")):
-        text = path.read_text(encoding="utf-8").lower()
-        for word in FORBIDDEN:
-            if word in text:
-                hits.append(f"{path.name}: {word}")
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for match in pattern.finditer(line):
+                hits.append(f"{path.name}:{number}: {match.group(0)}")
     assert not hits, "domain vocabulary in the runtime -> " + ", ".join(hits)
     return f"{len(FORBIDDEN)} words absent from adjutant/*.py"
 
@@ -157,6 +162,38 @@ def prep_counts() -> str:
     )
     assert "score" not in stats, "a readiness score appeared; see spec/03-preparation.md"
     return f"HK {stats['has']}/{stats['total']} market-scoped, {stats['client_held']} client-held"
+
+
+@check("a new industry can scaffold a valid post")
+def scaffold_works() -> str:
+    """The claim that matters to everyone who is not in the wine trade."""
+    from adjutant.cli import validate
+
+    tmp = Path(tempfile.mkdtemp(prefix="adj-scaffold-"))
+    try:
+        target = tmp / "acme"
+        made = subprocess.run(
+            [sys.executable, "-m", "adjutant", "new", "acme", str(target),
+             "--markets", "SG,HK"],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+        )
+        assert made.returncode == 0, f"scaffold failed\n{made.stderr[-600:]}"
+
+        errors = [m for level, m in validate(target) if level == "error"]
+        assert not errors, "scaffolded post is invalid -> " + "; ".join(errors)
+
+        ran = subprocess.run(
+            [sys.executable, str(target / "run.py")],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+        )
+        assert ran.returncode == 0, f"generated runner failed\n{ran.stderr[-600:]}"
+        assert "REFUSE" in ran.stdout, (
+            "a fresh post with an unsourced compliance rule must refuse on its first run"
+        )
+        assert "unlocks" in ran.stdout, "the bench did not report what each ingredient unlocks"
+        return "scaffold -> validate clean -> refuses on first run"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 @check("governance files present")

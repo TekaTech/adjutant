@@ -188,6 +188,21 @@ python examples/winesphere/run.py      # the reference implementation
 No API keys, no model calls. Deterministic arithmetic and gate evaluation over a
 pantry you can read in full.
 
+### Not in the wine trade? Neither is anyone else.
+
+```bash
+python -m adjutant new acme examples/acme --title "Acme Regional PM" --markets "SG,HK"
+python -m adjutant validate examples/acme
+python examples/acme/run.py
+```
+
+`new` writes a post that already runs — every pantry row marked `absent`, on
+purpose, so the first thing you see is the discipline rather than a demo.
+`validate` refuses the structural mistakes a newcomer cannot see: a decision
+with no required facts, an absence with no note, a pantry row no decision asks
+for. Full guide, including the industry translation table and a worked
+conversion: [`docs/AUTHORING.md`](docs/AUTHORING.md).
+
 ---
 
 ## What a run looks like
@@ -364,6 +379,7 @@ Five documents, each written for a different reader:
 | Read this | If you are |
 |---|---|
 | [the one-page version](https://tekatech.github.io/adjutant/) — `docs/index.html`, served by GitHub Pages | in a hurry, or showing it to someone who is |
+| [`docs/AUTHORING.md`](docs/AUTHORING.md) | bringing your own industry — scaffold, fact rules, the translation table, a worked conversion |
 | [`docs/OPERATING.md`](docs/OPERATING.md) | the operator — the seven-step cycle, authority ladder, cadence, corrections, audit, and the hard limits |
 | [`docs/PROVENANCE.md`](docs/PROVENANCE.md) | checking whether a number can be trusted, and how to re-verify it |
 | [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md) | counsel, a client, or an auditor — what is claimed, what is not, and the duties of a reseller |
