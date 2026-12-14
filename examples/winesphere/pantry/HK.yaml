@@ -1,0 +1,42 @@
+# Hong Kong — three rows, all statutory, all dated.
+#
+# A constitutive fact is slow-moving, so its TTL is long. That is a claim about
+# how often the world changes, not a licence to stop checking.
+
+id: HK
+name: Hong Kong
+currency: HKD
+
+facts:
+
+  duty.excise_per_l_alcohol:
+    value: 0.0
+    unit: HKD per litre of alcohol
+    kind: constitutive
+    source: https://www.wine.gov.hk/sc/why_hk.html
+    source_name: Hong Kong — Asia's Wine Hub (official)
+    as_of: "2026-12-14"
+    ttl_days: 3650
+    authority: official
+    note: "Zero wine duty since Feb 2008; statutory change effective 6 Jun 2008."
+
+  tax.gst_rate:
+    value: 0.0
+    unit: ratio
+    kind: constitutive
+    source: https://www.wine.gov.hk/sc/why_hk.html
+    source_name: Hong Kong — Asia's Wine Hub (official)
+    as_of: "2026-12-14"
+    ttl_days: 3650
+    authority: official
+    note: "No VAT and no GST."
+
+  reg.import_licence_required:
+    value: none
+    kind: constitutive
+    source: https://www.customs.gov.hk/hcms/filemanager/common/pdf/pdf_notice/fact_sheet_eng.pdf
+    source_name: HK Customs & Excise — removal of licensing for wine
+    as_of: "2026-12-14"
+    ttl_days: 3650
+    authority: official
+    note: "No licence or permit needed for import, storage or movement of wine at or below 30% ABV, since 6 Jun 2008."

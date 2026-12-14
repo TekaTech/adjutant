@@ -1,0 +1,53 @@
+# Same four rules, different industry. Compare this file with
+# examples/winesphere/post/decisions.yaml: the shape is identical, the content
+# has nothing in common.
+
+- id: D1
+  name: first_market
+  question: Which South-East Asian country should this brand enter first?
+  stakes: {reversibility: low, cost: high}
+  failure_modes:
+    - enter a market where certification blocks the SKU for a year
+    - landed cost leaves no room for dealer margin
+  needs:
+    - landed.cost_index
+    - channel.dealer_density
+    - reg.product_certification
+  gate: judgment
+  authority: act
+
+- id: D2
+  name: channel
+  question: Which channel carries the brand first?
+  stakes: {reversibility: medium, cost: medium}
+  failure_modes:
+    - appoint a dealer who cannot stock breadth
+  needs:
+    - channel.dealer_density
+  gate: judgment
+  authority: ask
+
+- id: D3
+  name: price_floor
+  question: What dealer price protects the margin?
+  stakes: {reversibility: none, cost: high}
+  failure_modes:
+    - floor set below landed cost
+    - dealer margin too thin to get shelf space
+  needs:
+    - landed.cost_index
+    - margin.dealer
+  gate: human
+  authority: ask
+
+- id: D4
+  name: product_certification
+  question: Is the product legal to sell in this market?
+  stakes: {reversibility: none, cost: high}
+  failure_modes:
+    - stock held at customs for a missing certificate
+    - recall after sale
+  needs:
+    - reg.product_certification
+  gate: deterministic
+  authority: refuse

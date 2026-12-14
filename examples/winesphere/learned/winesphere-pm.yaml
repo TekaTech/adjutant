@@ -1,0 +1,79 @@
+# Learned constraints for winesphere-pm.
+#
+# These are not rules anyone wrote. They are what the desk concluded from records
+# it has resolved, and each one is answerable to the record that created it.
+#
+# A clause is a hypothesis until it has survived three cases. Confidence is
+# Laplace-smoothed, so one case reads as 0.67 — never as certainty.
+#
+# Nothing here is deleted. A clause that turns out wrong is retired and kept,
+# because a wrong belief you can still read is worth more than one you forget.
+
+- id: L-0001
+  scope:
+    post: winesphere-pm
+    subject_class: {variety: Shiraz, origin_country: Australia}
+  claim: >-
+    Below 500 cases, a first landing in Hong Kong needs a consolidation partner
+    before an importer will engage — nobody opens a container for a trial order.
+  when:
+    all:
+      - {field: market, op: eq, value: HK}
+      - {field: volume_cases, op: lt, value: 500}
+  effect:
+    decision: D1
+    action: block
+    reason: consolidation partner required below 500 cases before importer approach
+  evidence: [WS-0000]
+  support: 2
+  contradict: 0
+  fires: 4
+  created: "2026-11-18"
+  retire_if: >-
+    an HK specialist importer accepts a sub-container first order directly
+
+- id: L-0002
+  scope:
+    post: winesphere-pm
+    subject_class: {variety: Shiraz, origin_country: Australia}
+  claim: >-
+    Above 2,000 cases with an importer already secured, Singapore outranks Hong
+    Kong — the duty is real, but on-trade depth and regional HQ density pay it back.
+  when:
+    all:
+      - {field: volume_cases, op: gte, value: 2000}
+      - {field: has_importer, op: eq, value: true}
+  effect:
+    decision: D1
+    action: prefer
+    weight: 20
+  evidence: [WS-0007, WS-0011]
+  support: 1
+  contradict: 0
+  fires: 0
+  created: "2026-11-29"
+  retire_if: >-
+    a sub-2,000-case producer succeeds in Singapore without a pre-existing importer
+
+- id: L-0003
+  scope:
+    post: winesphere-pm
+    subject_class: {variety: Shiraz, origin_country: Australia}
+  claim: >-
+    Australian Shiraz below AUD 40 FOB cannot hold Singapore shelf margin.
+  when:
+    all:
+      - {field: market, op: eq, value: SG}
+      - {field: fob_aud, op: lt, value: 40}
+  effect:
+    decision: D1
+    action: penalise
+    weight: 15
+  evidence: [WS-0002, WS-0003, WS-0005, WS-0009]
+  support: 1
+  contradict: 3
+  fires: 12
+  status: retired
+  created: "2026-10-02"
+  retire_if: >-
+    already retired — the price band narrowed and three cases contradicted it

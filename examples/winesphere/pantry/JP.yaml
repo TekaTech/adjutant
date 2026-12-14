@@ -1,0 +1,21 @@
+# Japan — a pantry row that exists and is deliberately empty.
+#
+# Japan is a real candidate market. Pretending it is unavailable, or inventing a
+# rate for it, are both worse than recording what is missing. An absent fact is
+# a first-class object: it produces a blocker and a question, not a guess.
+
+id: JP
+name: Japan
+currency: JPY
+
+facts:
+
+  duty.excise_per_l_alcohol:
+    kind: absent
+    note: "Japan levies wine tax per litre on a tiered schedule. Not modelled in this pantry yet."
+    authority: unknown
+
+  reg.import_licence_required:
+    kind: absent
+    note: "Importer must be registered with the tax office; back-label notification required. Not yet sourced."
+    authority: unknown

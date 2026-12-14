@@ -1,0 +1,32 @@
+# Singapore — the pantry row, populated only with what has a source and a date.
+#
+# Every row here answers a question a decision would otherwise guess at.
+# Rows that are missing are *absent*, not zero. Absent is data too.
+
+id: SG
+name: Singapore
+currency: SGD
+
+facts:
+
+  duty.excise_per_l_alcohol:
+    value: 88.0
+    unit: SGD per litre of alcohol
+    kind: constitutive
+    source: https://file.go.gov.sg/dutiableitems.pdf
+    source_name: Singapore Customs — List of Dutiable Goods (HS 2204)
+    as_of: "2026-03-09"
+    ttl_days: 365
+    authority: official
+    note: "Customs duty nil on HS 2204; excise S$88.00 per litre of alcohol. Re-check after each Budget."
+
+  tax.gst_rate:
+    value: 0.09
+    unit: ratio
+    kind: constitutive
+    source: https://winebond.com.sg/blog/blogarchive-2026-9/wine-storage-and-delivery-in-singapore-a-buyers-guide
+    source_name: Industry guide citing Singapore Customs formula
+    as_of: "2026-09-25"
+    ttl_days: 365
+    authority: industry
+    note: "GST 9%. Recoverable if the importer is GST-registered; cash-flow cost otherwise. Confirm with IRAS."

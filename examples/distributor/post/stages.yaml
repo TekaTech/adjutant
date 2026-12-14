@@ -1,0 +1,12 @@
+# Two stages instead of four. Nothing in the runtime assumes the wine example's
+# shape — a post declares its own.
+
+- id: A
+  name: Target
+  requires: []
+  live: [D1]
+
+- id: B
+  name: Qualify
+  requires: [subject.profile_complete, target.market_selected]
+  live: [D2, D3, D4]

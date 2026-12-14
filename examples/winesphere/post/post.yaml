@@ -1,0 +1,57 @@
+id: winesphere-pm
+name: WineSphere Export PM
+version: 0.1.0
+subject_type: winery
+
+# What counts as a complete subject profile. The runtime reads this instead of
+# knowing that a winery has a variety and an origin.
+subject_required: [variety, origin]
+
+# Condition field -> fact role. Learned clauses are written in these field names,
+# so the runtime never has to know what a case or a litre is.
+context_fields:
+  volume_cases: wine.volume_cases
+  fob_aud: wine.fob_band
+
+# Subject keys copied into the clause context, so a learned condition can test
+# something the client stated rather than something in the pantry.
+context_subject: [has_importer]
+
+mandate: >
+  Advance decisions D1–D8 for one winery into Asia-Pacific markets, within the
+  authority declared per decision. Refuse where consequence requires it.
+
+cadence:
+  scan: weekly
+  review: monthly
+  reexamine: quarterly
+
+metrics:
+  - follow_through_rate        # of opportunities surfaced, share a human pursued
+  - question_yield             # of questions answered, share that changed a decision
+  - cost_per_qualified_record
+
+# Short human names for what is missing. A blocker is a fact that is absent,
+# not a task and not a question — the question is a separate object.
+role_labels:
+  duty.excise_per_l_alcohol: "excise rate, sourced and dated"
+  tax.gst_rate: "GST treatment for this route"
+  reg.import_licence_required: "import licence status and lead time"
+  reg.labelling_requirements: "back-label wording approved for this market"
+  channel.on_trade_depth: "channel priority (on-trade vs retail)"
+  trade.importer_count: "shortlist of importers"
+  price.retail_band: "target shelf price"
+  wine.volume_cases: "committed export volume"
+  wine.fob_band: "FOB price band"
+
+# Questions are attached to the decision they would change. Asked once only.
+question_hints:
+  duty.excise_per_l_alcohol: "Which official excise schedule should we pin for this market, and as of what date?"
+  tax.gst_rate: "Is your importer GST-registered in this market, or will the tax sit in your cost?"
+  reg.import_licence_required: "Do you hold, or can you obtain, an import licence for this market — and what is the lead time?"
+  reg.labelling_requirements: "What is the mandatory back-label wording for this market, and who signs it off?"
+  channel.on_trade_depth: "Do you want to sell through restaurants and bars, or retail shelves first?"
+  trade.importer_count: "How many importers should I shortlist before you are willing to choose one?"
+  price.retail_band: "What shelf price do you want the consumer to see in this market?"
+  wine.volume_cases: "How many cases can you commit to export in the next 12 months?"
+  wine.fob_band: "What FOB price band do you need per bottle?"

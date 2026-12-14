@@ -1,0 +1,35 @@
+# Vietnam — cheaper lane, thinner coverage, and certification is the open question.
+# D4 refuses here rather than guessing, which is the same behaviour the wine
+# example shows on the label gate.
+
+id: VN
+name: Vietnam
+currency: VND
+
+facts:
+
+  landed.cost_index:
+    value: 0.92
+    unit: index vs ex-works
+    kind: constitutive
+    source: client forwarder quote
+    source_name: Nordic Tools logistics
+    as_of: "2026-12-01"
+    ttl_days: 180
+    authority: client
+    note: "8% cheaper than the Malaysia lane on current rates."
+
+  channel.dealer_density:
+    value: 120
+    unit: trade counters
+    kind: observational
+    source: client
+    source_name: Nordic Tools channel map
+    as_of: "2026-12-01"
+    ttl_days: 365
+    authority: client
+
+  reg.product_certification:
+    kind: absent
+    note: "Certification body, test standard and lead time not yet sourced."
+    authority: unknown

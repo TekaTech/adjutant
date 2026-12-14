@@ -1,0 +1,36 @@
+id: distributor-pm
+name: Nordic Tools APAC PM
+version: 0.1.0
+subject_type: product line
+
+mandate: >
+  Advance decisions D1–D4 for one hand-tool brand entering South-East Asia,
+  within the authority declared per decision.
+
+# What counts as a complete subject. Read by the runtime; nothing in desk/ knows
+# that this business has a brand and a category rather than a variety and origin.
+subject_required: [brand, category]
+
+cadence:
+  scan: weekly
+  review: monthly
+
+metrics:
+  - follow_through_rate
+  - question_yield
+
+context_fields:
+  volume_units: tool.volume_units
+
+role_labels:
+  landed.cost_index: "landed cost index for this lane"
+  channel.dealer_density: "dealer and trade-counter coverage"
+  margin.dealer: "dealer margin expectation"
+  reg.product_certification: "product certification and import licence"
+
+question_hints:
+  landed.cost_index: "What landed cost index does your forwarder quote for this lane?"
+  channel.dealer_density: "How many trade counters do you want covered in year one?"
+  margin.dealer: "What dealer margin does this channel expect?"
+  reg.product_certification: "Who is handling product certification in this country, and what is the lead time?"
+  tool.volume_units: "How many units can you commit to this region in 12 months?"

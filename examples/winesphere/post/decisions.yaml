@@ -1,0 +1,115 @@
+# Decisions are the axiom. Everything else is derived from them.
+#
+# gate:      deterministic | judgment | human
+# authority: act | ask | refuse
+#
+# The pairing is the point. A judgment gate with refuse authority is a
+# contradiction; a deterministic gate with act authority is the only shape
+# allowed to block without a human.
+
+- id: D1
+  name: first_market
+  question: Which market should this wine land in first?
+  stakes: {reversibility: low, cost: high}
+  failure_modes:
+    - enter a market with no viable route to shelf
+    - duty and freight consume the margin before the importer sees it
+  needs:
+    - duty.excise_per_l_alcohol
+    - tax.gst_rate
+    - channel.on_trade_depth
+    - wine.fob_band
+    - wine.volume_cases
+  gate: judgment
+  authority: act
+
+- id: D2
+  name: route_to_market
+  question: Which route gets this wine into that market?
+  stakes: {reversibility: medium, cost: high}
+  failure_modes:
+    - appoint an exclusive agent in a market that only works through tenders
+    - sign a distributor who cannot actually place the SKU
+  needs:
+    - reg.import_licence_required
+    - trade.importer_count
+  gate: judgment
+  authority: ask
+
+- id: D3
+  name: target_accounts
+  question: Which accounts should be approached first?
+  stakes: {reversibility: high, cost: low}
+  failure_modes:
+    - approach marketing instead of buying
+    - approach an account that cannot buy direct
+  needs:
+    - trade.importer_count
+  gate: judgment
+  authority: act
+
+- id: D4
+  name: product_market_fit
+  question: Does this wine, at this price, fit this market?
+  stakes: {reversibility: high, cost: medium}
+  failure_modes:
+    - style mismatch against local taste
+    - price band outside what the channel carries
+  needs:
+    - price.retail_band
+    - channel.on_trade_depth
+  gate: judgment
+  authority: act
+
+- id: D5
+  name: label_compliance
+  question: Is the label legal for this market?
+  stakes: {reversibility: none, cost: high}
+  failure_modes:
+    - container held at the border for a non-conforming back label
+    - relabelling cost exceeds the shipment margin
+  needs:
+    - reg.labelling_requirements
+  gate: deterministic
+  authority: refuse
+
+- id: D6
+  name: price_and_terms
+  question: What price floor and terms protect this deal?
+  stakes: {reversibility: none, cost: high}
+  failure_modes:
+    - quote below landed cost
+    - currency exposure left unhedged on a 90-day term
+    - wrong Incoterm puts freight risk on the winery
+  needs:
+    - duty.excise_per_l_alcohol
+    - tax.gst_rate
+    - wine.fob_band
+    - price.retail_band
+  gate: human
+  authority: ask
+
+- id: D7
+  name: allocation_and_timing
+  question: How much goes where, and when?
+  stakes: {reversibility: medium, cost: medium}
+  failure_modes:
+    - miss the gifting window
+    - ship through a hot season and cook the wine
+  needs:
+    - channel.on_trade_depth
+  gate: judgment
+  authority: act
+
+- id: D8
+  name: shipment_release
+  question: May this shipment leave?
+  stakes: {reversibility: none, cost: high}
+  failure_modes:
+    - missing certificate of origin
+    - health certificate absent at the port
+  needs:
+    - reg.import_licence_required
+    - reg.labelling_requirements
+  gate: deterministic
+  authority: refuse

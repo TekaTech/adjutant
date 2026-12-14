@@ -1,0 +1,30 @@
+# Stages are inferred, never declared.
+#
+# requires = prerequisites that must already exist for the stage to open.
+# live     = the decisions that are consequently active.
+#
+# The desk observes the prerequisites; the client never selects a mode.
+
+- id: A
+  name: Scan
+  requires: []
+  live: [D1, D3, D4]
+  exit_note: a market has been chosen and can be qualified
+
+- id: B
+  name: Qualify
+  requires: [subject.profile_complete, target.market_selected]
+  live: [D2, D4, D5]
+  exit_note: the market is viable and no blocking unknown remains
+
+- id: C
+  name: Approach
+  requires: [subject.profile_complete, target.market_selected, market.qualified]
+  live: [D2, D6, D7]
+  exit_note: a route and a price floor are agreed
+
+- id: D
+  name: Deliver
+  requires: [subject.profile_complete, target.market_selected, market.qualified, channel.exists]
+  live: [D7, D8]
+  exit_note: shipment released, documents complete
