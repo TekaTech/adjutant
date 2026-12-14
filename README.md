@@ -363,6 +363,7 @@ Five documents, each written for a different reader:
 
 | Read this | If you are |
 |---|---|
+| [the one-page version](https://tekatech.github.io/adjutant/) — `docs/index.html`, served by GitHub Pages | in a hurry, or showing it to someone who is |
 | [`docs/OPERATING.md`](docs/OPERATING.md) | the operator — the seven-step cycle, authority ladder, cadence, corrections, audit, and the hard limits |
 | [`docs/PROVENANCE.md`](docs/PROVENANCE.md) | checking whether a number can be trusted, and how to re-verify it |
 | [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md) | counsel, a client, or an auditor — what is claimed, what is not, and the duties of a reseller |
