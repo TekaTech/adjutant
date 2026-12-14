@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Operating manual
+    url: https://github.com/TekaTech/adjutant/blob/main/docs/OPERATING.md
+    about: How it runs, what it may decide, and how to audit a decision.
+  - name: Compliance and legal use
+    url: https://github.com/TekaTech/adjutant/blob/main/docs/COMPLIANCE.md
+    about: What this project claims and does not claim. Read before deploying commercially.
+  - name: Security report
+    url: https://github.com/TekaTech/adjutant/security/advisories/new
+    about: Report an evidence-integrity issue privately. Do not open a public issue.

@@ -78,7 +78,7 @@ def evaluate_all(decision_ids: list[str], market: str, post, pantry: Pantry) -> 
     return [evaluate(post.decision(d), market, pantry) for d in decision_ids]
 
 
-# Domain arithmetic deliberately does not live here. A duty per bottle, a landed
+# Domain arithmetic deliberately does not live here. A per-unit rate, a landed
 # cost, a margin floor — those belong to the post that needs them, because another
 # industry will want a different formula over different units. The runtime only
 # knows how to say "usable", "stale", and "absent".

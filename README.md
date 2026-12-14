@@ -252,6 +252,7 @@ reasoning in [`spec/02-growth.md`](spec/02-growth.md).
 ```
 adjutant/                     the repository
 ├── spec/                     the rules, the object model, preparation, growth
+├── docs/                     operating manual, provenance, compliance
 ├── adjutant/                 the runtime — domain-free, knowable in one sitting
 │   ├── model.py              Post, Decision, Fact, Stage, Record
 │   ├── pantry.py             dated claims, freshness, subject overlay
@@ -269,12 +270,16 @@ adjutant/                     the repository
 │   │   ├── WALKTHROUGH.md    the session, start to finish
 │   │   └── run.py
 │   └── distributor/          proof the runtime is industry-free (~90 lines)
+├── tests/check.py            the checks CI runs — claims, not coverage
 ├── site/index.html           the narrative page, same story as this README
+├── .github/                  CI, issue templates, PR template
+├── CONTRIBUTING · CODE_OF_CONDUCT · SECURITY · CHANGELOG
 └── out/records/
 ```
 
-Nothing under `adjutant/` mentions wine, duty, importers, or cases. That is the claim,
-and it is checkable with a grep.
+Nothing under `adjutant/` mentions wine, duty, importers, or bottles. That is the
+claim, and `tests/check.py` greps for it on every push — a claim with no check
+behind it is a claim you eventually stop being able to make.
 
 ---
 
@@ -352,6 +357,42 @@ signal it can never improve — only sound better.
 
 ---
 
+## Running it like a professional
+
+Five documents, each written for a different reader:
+
+| Read this | If you are |
+|---|---|
+| [`docs/OPERATING.md`](docs/OPERATING.md) | the operator — the seven-step cycle, authority ladder, cadence, corrections, audit, and the hard limits |
+| [`docs/PROVENANCE.md`](docs/PROVENANCE.md) | checking whether a number can be trusted, and how to re-verify it |
+| [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md) | counsel, a client, or an auditor — what is claimed, what is not, and the duties of a reseller |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | changing it — setup, the one architectural rule, and what gets declined |
+| [`SECURITY.md`](SECURITY.md) | reporting an evidence-integrity bug, privately |
+
+Every governed claim is checked by `python tests/check.py`, which is what CI runs:
+the runtime is grepped for industry vocabulary, both examples must run, the second
+brief must report no change, `D5` must refuse on an unsourced rule, and the pantry
+must hold no fact that no decision asks for. A guarantee in these docs without a
+check behind it is drift waiting to happen.
+
+---
+
+## Legal notice
+
+**Not legal, tax, customs, or regulatory advice.** Adjutant reports what a cited
+source said, on what date, and what arithmetic follows. It does not clear a
+shipment, approve a label, or replace a licensed broker, lawyer, or accountant.
+
+The shipped pantry values are illustrative, dated claims that may be stale or
+wrong for your commodity and incoterm. Re-verify them with the issuing authority
+before commercial use.
+
+Provided under the MIT licence, **without warranty of any kind**. See
+[`docs/COMPLIANCE.md`](docs/COMPLIANCE.md) for the full statement, third-party
+licences, data handling, and what changes if you resell this as a service.
+
+---
+
 ## License
 
-MIT.
+MIT. Copyright (c) 2026 Teka Tech.

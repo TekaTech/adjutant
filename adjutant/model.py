@@ -1,7 +1,7 @@
-"""The six objects a Adjutant post is made of.
+"""The six objects an Adjutant post is made of.
 
 Post, Decision, Fact, Stage, Record, Authority.
-Nothing here knows about wine, wineries, or any specific industry.
+Nothing here knows an industry — no product, no jurisdiction, no unit of trade.
 """
 
 from __future__ import annotations
