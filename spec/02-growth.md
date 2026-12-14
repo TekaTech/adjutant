@@ -1,6 +1,6 @@
 # 02 — Growth
 
-A desk that does not change is a calculator with an opinion. A desk that changes
+An adjutant that does not change is a calculator with an opinion. An adjutant that changes
 silently is worse than either.
 
 This is the layer that makes a role worth keeping: it accumulates, it corrects
@@ -13,9 +13,9 @@ a different blast radius, so each gets a different mechanism.
 
 | Kind | What changes | Blast radius | Who may do it |
 |---|---|---|---|
-| **Pantry growth** | facts accumulate, get dated, get re-sourced | none — additive | the desk, alone |
-| **Clause memory** | learned constraints on a decision | the record it fires on | the desk, but surfaced every time |
-| **Precedent** | resolved records become retrievable cases | none — read-only | the desk, alone |
+| **Pantry growth** | facts accumulate, get dated, get re-sourced | none — additive | the adjutant, alone |
+| **Clause memory** | learned constraints on a decision | the record it fires on | the adjutant, but surfaced every time |
+| **Precedent** | resolved records become retrievable cases | none — read-only | the adjutant, alone |
 | **Post evolution** | the decision set itself changes | every future record | **human ratification only** |
 
 The ordering is not stylistic. It goes from "cannot hurt anything" to "changes
@@ -27,12 +27,12 @@ Every sourced fact is permanent capital. A rate resolved once is never researche
 twice. The measurable form is coverage:
 
 ```
-Singapore     2/9  ####
-Hong Kong     3/9  ######
-Japan         0/9
+Singapore     2/7  ####
+Hong Kong     3/7  ######
+Japan         0/7
 ```
 
-This is the cheapest growth and the one a client feels first, because the desk
+This is the cheapest growth and the one a client feels first, because the adjutant
 stops re-asking the same things.
 
 ### 2. Clause memory — learned constraints
@@ -88,7 +88,7 @@ Sometimes the lesson is not "this condition is bad" but "we were missing a whole
 decision" — a failure mode nobody had enumerated. That changes the post, which
 invalidates the comparability of prior records.
 
-So the desk **proposes**, and a human ratifies:
+So the adjutant **proposes**, and a human ratifies:
 
 ```
 PROPOSED  add failure mode to D6
@@ -97,7 +97,7 @@ PROPOSED  add failure mode to D6
           invalidates comparability of records before 2026-12-01
 ```
 
-A desk that rewrites its own mandate is no longer a role. It is an unsupervised
+An adjutant that rewrites its own mandate is no longer a role. It is an unsupervised
 process with a nice voice.
 
 ---
@@ -122,7 +122,7 @@ process with a nice voice.
 
 ## What "sticking with the business" actually means
 
-Not that the desk agrees more over time. That it:
+Not that the adjutant agrees more over time. That it:
 
 - **stops re-asking** what it already knows (pantry)
 - **stops repeating** what already failed (clauses)
@@ -141,10 +141,10 @@ it is the single most legible proof that the thing compounds.
 | Metric | Reads | If it is bad |
 |---|---|---|
 | coverage per market | share of decision roles answerable | the pantry is thin; the role is guessing |
-| clause precision | support / (support + contradict) | the desk is learning superstitions |
+| clause precision | support / (support + contradict) | the adjutant is learning superstitions |
 | clause fire rate | how often conditions match | conditions too broad, or the world repeats |
 | question yield | of questions answered, share that changed a decision | interrogating instead of managing |
 | follow-through rate | of surfaced opportunities, share a human pursued | generating plausible noise |
 
-Clause precision is the one to watch first. A desk whose learned rules are usually
+Clause precision is the one to watch first. An adjutant whose learned rules are usually
 wrong gets *worse* with experience, and it will sound more confident while doing it.

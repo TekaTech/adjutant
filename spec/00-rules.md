@@ -1,7 +1,7 @@
 # 00 — The four rules
 
 Each rule exists because a specific, predictable failure happens without it.
-This file is the argument; `desk/` is the enforcement.
+This file is the argument; `adjutant/` is the enforcement.
 
 ---
 
@@ -38,7 +38,7 @@ worth stating:
 
 - **The pantry has a size limit derived from the post.** Not "collect everything
   about Singapore" — collect the nine roles the decisions require.
-- **Coverage is measurable.** `2/9 roles sourced` is a meaningful sentence.
+- **Coverage is measurable.** `2/7 roles sourced` is a meaningful sentence.
 
 The corollary is the harder one: **absent is a state, not a zero.** A market row
 with no excise rate must not be ranked last. It must be excluded, with the reason
@@ -81,10 +81,10 @@ not put my name on this" are different sentences.
 
 **Without it:** the user has to select a mode ("I am in onboarding"), which moves
 the hard part back onto the person the role was supposed to relieve. Worse, they
-select wrong, and the desk gives stage-C advice to a stage-A winery — the exact
+select wrong, and the adjutant gives stage-C advice to a stage-A winery — the exact
 failure this whole design exists to prevent.
 
-A stage is a **set of decisions that are live given what exists**. The desk
+A stage is a **set of decisions that are live given what exists**. The adjutant
 observes:
 
 ```
@@ -92,5 +92,5 @@ profile complete?  market chosen?  market qualified?  channel exists?  order exi
 ```
 
 …then activates the matching register. Nothing is asked. A winery with no
-warehouse and no channel lands in Scan, and the desk behaves accordingly without
+warehouse and no channel lands in Scan, and the adjutant behaves accordingly without
 being told.

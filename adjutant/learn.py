@@ -1,4 +1,4 @@
-"""Growth: how a desk gets better without becoming unpredictable.
+"""Growth: how an adjutant gets better without becoming unpredictable.
 
 A colleague improves because they keep a filing cabinet, write post-mortems,
 build checklists, and stop repeating a mistake. Four mechanisms, in order of
@@ -150,7 +150,7 @@ def blockers_from(fired: list[Clause]) -> list[dict]:
             out.append({
                 "role": f"lesson:{clause.id}",
                 "label": clause.effect.get("reason", clause.claim),
-                "owner": "desk",
+                "owner": "adjutant",
                 "lesson": clause.id,
             })
     return out
@@ -181,7 +181,7 @@ def record_outcome(clause: Clause, correct: bool) -> Clause:
 # --------------------------------------------------------------------------
 
 def growth_report(clauses: list[Clause], coverage: list[tuple[str, int, int]]) -> str:
-    lines = ["GROWTH — what this desk has learned, and how sure it is", ""]
+    lines = ["GROWTH — what this adjutant has learned, and how sure it is", ""]
 
     active = [c for c in clauses if c.status == ACTIVE]
     retired = [c for c in clauses if c.status == RETIRED]
@@ -204,7 +204,7 @@ def growth_report(clauses: list[Clause], coverage: list[tuple[str, int, int]]) -
             lines.append(f"        {clause.claim}")
 
     lines.append("")
-    lines.append("  pantry coverage (share of decision roles this desk can answer):")
+    lines.append("  pantry coverage (share of decision roles this adjutant can answer):")
     for name, known, required in coverage:
         pct = (known / required * 100) if required else 0
         bar = "#" * int(pct / 5)

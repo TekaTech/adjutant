@@ -1,4 +1,4 @@
-# WineSphere Export PM — the desk
+# WineSphere Export PM — the adjutant
 
 One winery. One wine. Asia-Pacific. This is the mandate in plain language before
 it becomes YAML.
@@ -7,7 +7,7 @@ it becomes YAML.
 
 Advancing eight decisions, in the order the winery can actually act on them.
 Not "helping with sales." Not "answering questions about markets." If a week
-passes and none of the eight moved, the desk had a bad week — regardless of how
+passes and none of the eight moved, the adjutant had a bad week — regardless of how
 much was said.
 
 | | Decision | The failure it prevents | Authority |
@@ -32,10 +32,10 @@ C Approach  it is viable      → route, account, offer, terms
 D Deliver   a channel exists  → allocation, timing, release, documents
 ```
 
-The winery never picks its stage. The desk looks at what exists — is the profile
+The winery never picks its stage. The adjutant looks at what exists — is the profile
 complete, is a market chosen, is it qualified, is there a channel — and behaves
 accordingly. A winery with no warehouse and no importer lands in Scan, and the
-desk does not pretend otherwise.
+adjutant does not pretend otherwise.
 
 ## The five things it must never do
 
@@ -55,7 +55,7 @@ Not an onboarding form. Five things, asked when they become load-bearing:
 - registrations currently held
 - one existing relationship worth leveraging
 
-Everything else the desk is expected to research, or state as an editable
+Everything else the adjutant is expected to research, or state as an editable
 assumption.
 
 ## Metrics

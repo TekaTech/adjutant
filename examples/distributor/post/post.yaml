@@ -7,7 +7,7 @@ mandate: >
   Advance decisions D1–D4 for one hand-tool brand entering South-East Asia,
   within the authority declared per decision.
 
-# What counts as a complete subject. Read by the runtime; nothing in desk/ knows
+# What counts as a complete subject. Read by the runtime; nothing in adjutant/ knows
 # that this business has a brand and a category rather than a variety and origin.
 subject_required: [brand, category]
 

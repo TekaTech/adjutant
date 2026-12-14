@@ -4,7 +4,7 @@ No wine, no duty per litre, no importer. A hand-tool brand, two countries, four
 decisions. The runtime is unchanged — this file only supplies domain knowledge.
 
 That is the point of the framework: the industry lives in post/ and pantry/,
-and about ninety lines of YAML are enough to stand up a whole new desk.
+and about ninety lines of YAML are enough to stand up a whole new adjutant.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ try:
 except Exception:
     pass
 
-from desk import Desk, Record
+from adjutant import Adjutant, Record, render_bench
 
 TODAY = date(2026, 12, 14)
 CANDIDATES = ["MY", "VN"]
@@ -37,52 +37,57 @@ SUBJECT = {
 
 
 def main() -> None:
-    desk = Desk(HERE / "post", HERE / "pantry", today=TODAY)
+    adjutant = Adjutant(HERE / "post", HERE / "pantry", today=TODAY)
 
-    print(f"{desk.post.name}  ·  a different industry, the same runtime")
+    print(f"{adjutant.post.name}  ·  a different industry, the same runtime")
     print("=" * 70)
-    print(f"mandate  {desk.post.mandate.strip()}")
-    print(f"decisions {', '.join(d.id for d in desk.post.decisions)}")
-    print(f"stages    {', '.join(s.id + ' ' + s.name for s in desk.post.stages)}")
+    print(f"mandate  {adjutant.post.mandate.strip()}")
+    print(f"decisions {', '.join(d.id for d in adjutant.post.decisions)}")
+    print(f"stages    {', '.join(s.id + ' ' + s.name for s in adjutant.post.stages)}")
     print()
 
-    record = Record(id="NT-0001", post=desk.post.id, subject=SUBJECT)
+    record = Record(id="NT-0001", post=adjutant.post.id, subject=SUBJECT)
+
+    print("THE BENCH — identical report shape, entirely different ingredients")
+    for market in CANDIDATES:
+        print(render_bench(adjutant.post, market, adjutant.pantry))
+    print()
 
     print("D1 first_market — two candidate lanes")
     for market in CANDIDATES:
-        index = desk.pantry.resolve(market, "landed.cost_index")
-        counters = desk.pantry.resolve(market, "channel.dealer_density")
-        verdict = desk.evaluate("D1", market)
-        print(f"  {desk.pantry.market_name(market):<10} cost index {index.value('—')}   "
+        index = adjutant.pantry.resolve(market, "landed.cost_index")
+        counters = adjutant.pantry.resolve(market, "channel.dealer_density")
+        verdict = adjutant.evaluate("D1", market)
+        print(f"  {adjutant.pantry.market_name(market):<10} cost index {index.value('—')}   "
               f"counters {counters.value('—')}   D1 {verdict.status}")
         for reason in verdict.reasons:
             print(f"             - {reason}")
 
     ranked = sorted(
         CANDIDATES,
-        key=lambda m: desk.pantry.resolve(m, "landed.cost_index").value(99),
+        key=lambda m: adjutant.pantry.resolve(m, "landed.cost_index").value(99),
     )
     record.market = ranked[0]
-    desk.settle_stage(record)
+    adjutant.settle_stage(record)
     record.touch(f"D1 resolved: {record.market} on landed cost", TODAY)
 
-    for verdict in desk.live_verdicts(record):
+    for verdict in adjutant.live_verdicts(record):
         for role in verdict.missing + verdict.stale:
             record.blockers.append({
                 "role": role,
-                "label": desk.post.role_labels.get(role, role),
-                "owner": "desk",
+                "label": adjutant.post.role_labels.get(role, role),
+                "owner": "adjutant",
             })
 
     record.assumptions = ["dealer margin 30% (editable)", "12-month horizon (editable)"]
     record.next_action = {
         "label": "Source the certification body and lead time for Vietnam before pricing",
-        "owner": "desk",
+        "owner": "adjutant",
         "due": "2026-12-19",
     }
 
     print()
-    print(desk.brief(record))
+    print(adjutant.brief(record))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-"""Desk — an agent is a desk, not a prompt.
+"""Adjutant — an agent is an adjutant, not a prompt.
 
-    desk/
+    adjutant/
 
         post      the mandate, expressed as decisions
         pantry    dated claims, addressed by role
@@ -53,12 +53,14 @@ from .model import (
     Stage,
 )
 from .pantry import ABSENT as P_ABSENT, CURRENT, STALE, Pantry, Resolved
+from .prep import Ingredient, bench as prep_bench, orphans as prep_orphans, render as render_bench, summary as prep_summary
 from .stage import infer, observed_flags, requirements_gap
 
 __all__ = [
-    "Desk", "Post", "Decision", "Fact", "Stage", "Record", "Pantry",
+    "Adjutant", "Post", "Decision", "Fact", "Stage", "Record", "Pantry",
     "Verdict", "evaluate", "evaluate_all", "infer", "questions", "render",
     "load_post", "load_record", "save_record",
+    "Ingredient", "prep_bench", "prep_summary", "prep_orphans", "render_bench",
     "PASS", "DEGRADED", "BLOCK", "ASK", "REFUSE", "BLOCKING", "ENRICHING",
     "CONSTITUTIVE", "OBSERVATIONAL", "DERIVED", "CONTESTED", "ABSENT",
     "CURRENT", "STALE",
@@ -114,10 +116,10 @@ def load_record(path: str | Path) -> Optional[dict]:
 
 
 # --------------------------------------------------------------------------
-# the desk
+# the adjutant
 # --------------------------------------------------------------------------
 
-class Desk:
+class Adjutant:
     """Ties a post to a pantry and answers the four questions a role must answer."""
 
     def __init__(
@@ -151,6 +153,20 @@ class Desk:
 
     def lessons_for(self, market: str, record: Record) -> list[Clause]:
         return applicable(self.clauses, self.lesson_context(market, record))
+
+    # -- preparation -------------------------------------------------------
+
+    def bench(self, market: str) -> list[Ingredient]:
+        """Every ingredient a live decision needs here, worst state first."""
+        return prep_bench(self.post, market, self.pantry)
+
+    def prep(self, market: str) -> dict:
+        """The bench, counted. Counts, never a percentage — see prep.py."""
+        return prep_summary(self.post, market, self.pantry)
+
+    def orphans(self) -> list[tuple[str, str]]:
+        """Pantry rows no decision asks for: rule 02, enforced."""
+        return prep_orphans(self.post, self.pantry)
 
     # -- decisions ---------------------------------------------------------
 

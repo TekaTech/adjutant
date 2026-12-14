@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desk — every business gets a task force on day one</title>
+<title>Adjutant — every business gets a task force on day one</title>
 <meta name="description" content="A framework for AI task-force agents. Not what can it do — what is it allowed to decide, and when must it refuse?">
 <style>
   :root{
@@ -83,6 +83,17 @@
   }
   .thesis span{display:block;color:var(--ink-faint);font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;margin-top:12px}
   .thesis .q{color:var(--brass)}
+
+  /* ---------- ingredient states ---------- */
+  .states{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:28px;background:var(--rule-soft);border:1px solid var(--rule-soft)}
+  .state{background:var(--bg);padding:20px 18px;display:flex;flex-direction:column;gap:7px}
+  .state .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+  .state .m{font-size:.86rem;color:var(--ink-dim);flex:1}
+  .state .e{font-family:var(--mono);font-size:.7rem;color:var(--ink-faint);padding-top:9px;border-top:1px solid var(--rule-soft)}
+  .state.have .k{color:var(--pass)}
+  .state.absent .k{color:var(--refuse)}
+  @media(max-width:880px){.states{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.states{grid-template-columns:1fr}}
 
   /* ---------- mapping table ---------- */
   .map{margin-top:46px;border-top:1px solid var(--rule)}
@@ -179,8 +190,9 @@
 
 <nav>
   <div class="wrap nav-in">
-    <div class="brand"><b>Desk</b><em>v0.1</em></div>
+    <div class="brand"><b>Adjutant</b><em>v0.1</em></div>
     <div class="nav-links">
+      <a href="#prep">Prep</a>
       <a href="#taskforce">Task force</a>
       <a href="#dayone">Day one</a>
       <a href="#rules">Rules</a>
@@ -199,15 +211,52 @@
     <div class="hero-body">
       <p>You have decided to sell beyond your home market. You have a product, a price sheet, and no channel. No warehouse. No importer. No idea which country to try first — only a suspicion that the answer is not <strong>all of them</strong>.</p>
       <p>Every tool you open asks you to fill in a profile before it will help. Forty fields, a getting-started tour, and a dashboard that stays empty until you do the work the tool was supposed to do.</p>
-      <p>Desk doesn't. It opens a record, and starts. By the time you sign in, someone has costed two markets, excluded a third because nobody had a sourced rate for it, and written down exactly what it needs from you: <strong>two questions, not forty</strong>.</p>
+      <p>Adjutant doesn't. It opens a record, and starts. By the time you sign in, someone has costed two markets, excluded a third because nobody had a sourced rate for it, and written down exactly what it needs from you: <strong>two questions, not forty</strong>.</p>
     </div>
     <div class="thesis reveal">
       Most agent frameworks answer <span class="q">“what can it do?”</span><br>
-      Desk answers <span class="q">“what is it allowed to decide, and when must it refuse?”</span>
+      Adjutant answers <span class="q">“what is it allowed to decide, and when must it refuse?”</span>
       <span>THE DIFFERENCE IS ACCOUNTABILITY, NOT CAPABILITY</span>
     </div>
   </div>
 </header>
+
+<!-- ===== Preparation ===== -->
+<section id="prep">
+  <div class="wrap">
+    <p class="eyebrow">The difference</p>
+    <h2>Everyone has the same tools.<br>Almost nobody has a bench.</h2>
+    <p class="lede">Retrieval, browsing, code execution, a connector to whatever you already pay for — that list is a commodity now, and it is where everyone is competing. The hard part is the second after the tool returns. Was it sourced? When? Is that rule still the rule here? Two official sources disagree by 12% — which one, and by what authority?</p>
+    <p class="lede" style="margin-top:16px">None of that is a capability problem. It is a preparation problem. And while it is unresolved, the correct move is not a slightly worse answer — it is no answer, plus the one question that unblocks it.</p>
+
+    <div class="term reveal">
+      <div class="term-bar">
+        <span class="dot" style="background:#3b3b3b"></span>
+        <span class="dot" style="background:#3b3b3b"></span>
+        <span class="dot" style="background:#3b3b3b"></span>
+        <span class="term-title">1. the bench — what is prepared before anything is computed</span>
+      </div>
+<pre><span class="w">Singapore</span>    <span class="g">2/7 usable</span>   stale 0   <span class="r">absent 5</span>   <span class="d">(+2 held by the client)</span>
+   price.retail_band          <span class="a">unlocks D4,D6</span>   <span class="d">no source on file for target shelf price</span>
+   reg.labelling_requirements <span class="a">unlocks D5,D8</span>   <span class="d">no source on file for back-label wording</span>
+   trade.importer_count       <span class="a">unlocks D2,D3</span>   <span class="d">no source on file for shortlist of importers</span>
+<span class="w">Hong Kong</span>    <span class="g">3/7 usable</span>   stale 0   <span class="r">absent 4</span>   <span class="d">(+2 held by the client)</span>
+<span class="w">Japan</span>        <span class="r">0/7 usable</span>   stale 0   <span class="r">absent 7</span>   <span class="d">(+2 held by the client)</span>
+   duty.excise_per_l_alcohol  <span class="a">unlocks D1,D6</span>   <span class="d">tiered schedule, not modelled yet</span>
+
+<span class="d">every ingredient stamped with the decision it unlocks · pantry rows no decision asks for: 0</span></pre>
+    </div>
+
+    <div class="states reveal">
+      <div class="state have"><span class="k">have</span><span class="m">Sourced, dated, inside its freshness window.</span><span class="e">use it</span></div>
+      <div class="state"><span class="k">stale</span><span class="m">It existed, and it expired.</span><span class="e">blocks deterministic gates</span></div>
+      <div class="state absent"><span class="k">absent</span><span class="m">Known unknown, with the shape of the hole recorded.</span><span class="e">refuses · names what fills it</span></div>
+      <div class="state"><span class="k">contested</span><span class="m">Two sources disagree.</span><span class="e">surfaced as both, never averaged</span></div>
+    </div>
+
+    <p class="lede" style="margin-top:26px">There is deliberately no fifth state called <em>roughly right</em>. A readiness percentage would undo the whole design: “78% prepared” invites a model to proceed at 78%. <strong>“Absent, and it blocks D5”</strong> does not.</p>
+  </div>
+</section>
 
 <!-- ===== Task force, not copilot ===== -->
 <section id="taskforce">
@@ -217,7 +266,7 @@
     <p class="lede">A copilot helps you do your work. A task force is assigned one mission and is accountable for it. That difference is not branding — it is the whole architecture, and every military noun maps onto an object that already exists in the code.</p>
 
     <div class="map reveal">
-      <div class="map-row head"><span>A task force has</span><span>Desk has</span><span>What it prevents</span></div>
+      <div class="map-row head"><span>A task force has</span><span>Adjutant has</span><span>What it prevents</span></div>
       <div class="map-row"><span class="mil">a mission</span><span class="obj">mandate = decision set</span><span class="why">wandering</span></div>
       <div class="map-row"><span class="mil">rules of engagement</span><span class="obj">act / ask / refuse</span><span class="why">overreach</span></div>
       <div class="map-row"><span class="mil">standing orders</span><span class="obj">the post, versioned</span><span class="why">improvisation</span></div>
@@ -268,7 +317,7 @@
       <div class="rule"><span class="n">01</span><span class="t"><b>Decisions are the axiom.</b><span>Derive the role from decisions, never from features.</span></span></div>
       <div class="rule"><span class="n">02</span><span class="t"><b>No fact without a decision.</b><span>Every pantry entry names the decision that breaks without it.</span></span></div>
       <div class="rule"><span class="n">03</span><span class="t"><b>Gate shape follows consequence, not confidence.</b><span>Deterministic where irreversible; judgment where cheap and reversible.</span></span></div>
-      <div class="rule"><span class="n">04</span><span class="t"><b>Stage is inferred from prerequisites, never declared.</b><span>The client never selects a mode. The desk observes what exists.</span></span></div>
+      <div class="rule"><span class="n">04</span><span class="t"><b>Stage is inferred from prerequisites, never declared.</b><span>The client never selects a mode. The adjutant observes what exists.</span></span></div>
     </div>
   </div>
 </section>

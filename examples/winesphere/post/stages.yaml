@@ -3,7 +3,7 @@
 # requires = prerequisites that must already exist for the stage to open.
 # live     = the decisions that are consequently active.
 #
-# The desk observes the prerequisites; the client never selects a mode.
+# The adjutant observes the prerequisites; the client never selects a mode.
 
 - id: A
   name: Scan

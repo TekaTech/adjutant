@@ -78,6 +78,14 @@ class Pantry:
     def has_market(self, market_id: str) -> bool:
         return market_id in self._markets
 
+    def roles(self, market: str) -> list[str]:
+        """Every role this market row carries, including the absent ones.
+
+        The absent ones are the expensive half: they are what a bench report is
+        actually read for.
+        """
+        return sorted(self._markets.get(market, {}).get("facts", {}))
+
     def resolve(self, market: str, role: str) -> Resolved:
         # subject overlay wins: a fact about the client's own product is not a market fact
         if role in self._subject:

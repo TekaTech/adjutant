@@ -10,7 +10,7 @@ from .model import Post, Record, Stage
 
 
 def observed_flags(post: Post, record: Record) -> dict[str, bool]:
-    """The prerequisites the desk can actually observe.
+    """The prerequisites the adjutant can actually observe.
 
     Never ask the user which stage they are in; look at what exists.
     The post declares what counts as a complete subject, so nothing here

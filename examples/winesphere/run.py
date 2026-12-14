@@ -1,6 +1,6 @@
 """Reference run: one winery, one wine, three candidate markets, one decision.
 
-This file is deliberately thin. All the machinery is in the desk package; all
+This file is deliberately thin. All the machinery is in the adjutant package; all
 the domain knowledge is in posts/ and pantry/. What happens here is only:
 
     1. bind the client's own facts (the overlay)
@@ -10,7 +10,7 @@ the domain knowledge is in posts/ and pantry/. What happens here is only:
     5. write one opportunity record and print the brief
 
 Run it twice. The second run is the interesting one: nothing changed, and the
-desk says so.
+adjutant says so.
 """
 
 from __future__ import annotations
@@ -28,13 +28,14 @@ try:
 except Exception:
     pass
 
-from desk import (
-    Desk,
+from adjutant import (
+    Adjutant,
     Record,
     apply_to_score,
     blockers_from,
     growth_report,
     load_record,
+    render_bench,
     save_record,
 )
 
@@ -114,17 +115,17 @@ RANKABLE_ROLES = ["duty.excise_per_l_alcohol", "tax.gst_rate"]
 # arithmetic
 # --------------------------------------------------------------------------
 
-def landed(desk: Desk, market: str, fob_aud: float, ml: float, abv: float) -> dict | None:
+def landed(adjutant: Adjutant, market: str, fob_aud: float, ml: float, abv: float) -> dict | None:
     fx = 0.87
     freight = 0.08
     fob_local = fob_aud * fx
     pre = fob_local * (1 + freight)
 
-    duty, provenance = duty_per_bottle(desk.pantry, market, ml, abv)
+    duty, provenance = duty_per_bottle(adjutant.pantry, market, ml, abv)
     if provenance == "unavailable":
         return None
 
-    gst_fact = desk.pantry.resolve(market, "tax.gst_rate")
+    gst_fact = adjutant.pantry.resolve(market, "tax.gst_rate")
     gst = float(gst_fact.value()) if gst_fact.usable else 0.0
 
     cost = pre + duty
@@ -147,7 +148,7 @@ def bar(rows: list[dict]) -> str:
     out.append("-" * len(header))
     for r in rows:
         out.append(
-            f"{desk_market_name(r['market']):<8}"
+            f"{market_name(r['market']):<8}"
             f"{r['fob_local']:>9.2f}{r['landed']:>9.2f}{r['duty']:>8.2f}"
             f"{r['duty_drag_pct']:>8.1f}{r['gst']:>8.2f}{r['shelf_2_5x']:>12.2f}"
         )
@@ -157,7 +158,7 @@ def bar(rows: list[dict]) -> str:
 _MARKET_NAMES: dict[str, str] = {}
 
 
-def desk_market_name(market: str) -> str:
+def market_name(market: str) -> str:
     return _MARKET_NAMES.get(market, market)
 
 
@@ -166,24 +167,26 @@ def desk_market_name(market: str) -> str:
 # --------------------------------------------------------------------------
 
 def main() -> None:
-    desk = Desk(HERE / "post", HERE / "pantry", today=TODAY)
-    desk.pantry.bind_subject(SUBJECT_FACTS)
+    adjutant = Adjutant(HERE / "post", HERE / "pantry", today=TODAY)
+    adjutant.pantry.bind_subject(SUBJECT_FACTS)
 
-    for market in desk.pantry.markets():
-        _MARKET_NAMES[market] = desk.pantry.market_name(market)
+    for market in adjutant.pantry.markets():
+        _MARKET_NAMES[market] = adjutant.pantry.market_name(market)
 
-    record = Record(id="WS-0001", post=desk.post.id, subject=SUBJECT)
+    record = Record(id="WS-0001", post=adjutant.post.id, subject=SUBJECT)
 
-    # -- 1. what the pantry actually knows ---------------------------------
+    # -- 1. the bench -------------------------------------------------------
+    # Before any number exists: what is prepared, and what it is prepared for.
     print("=" * 78)
-    print("1. PANTRY COVERAGE — what this market row can answer today")
+    print("1. THE BENCH — what is prepared before anything is computed")
     print("=" * 78)
-    all_roles = sorted({r for d in desk.post.decisions for r in d.needs})
+    all_roles = sorted({r for d in adjutant.post.decisions for r in d.needs})
     for market in CANDIDATES:
-        known, required = desk.pantry.coverage(market, all_roles)
-        name = desk.pantry.market_name(market)
-        print(f"  {name:<12} {known:>2}/{required} roles sourced")
-    print("  (a row that is empty is not a zero — it is a blocker and a question)")
+        print(render_bench(adjutant.post, market, adjutant.pantry))
+    print("  every ingredient above is stamped with the decision it unlocks.")
+    print("  an absent row is not a zero — it is a blocker and a question.")
+    stray = adjutant.orphans()
+    print(f"  pantry rows no decision asks for: {len(stray)} (rule 02, enforced)")
     print()
 
     # -- 2. arithmetic ------------------------------------------------------
@@ -194,7 +197,7 @@ def main() -> None:
     unrankable = []
     fob = SUBJECT_FACTS["wine.fob_band"]["value"]
     for market in CANDIDATES:
-        row = landed(desk, market, fob, SUBJECT["bottle_ml"], SUBJECT["abv"])
+        row = landed(adjutant, market, fob, SUBJECT["bottle_ml"], SUBJECT["abv"])
         if row is None:
             unrankable.append(market)
         else:
@@ -203,18 +206,18 @@ def main() -> None:
     rows.sort(key=lambda r: r["landed"])
     print(bar(rows))
     for market in unrankable:
-        print(f"  {desk.pantry.market_name(market):<12} cannot enter the arithmetic: no duty row")
+        print(f"  {adjutant.pantry.market_name(market):<12} cannot enter the arithmetic: no duty row")
     print()
 
     # -- 2b. what experience does to that ranking ---------------------------
     print("=" * 78)
-    print("2b. LEARNED CONSTRAINTS — the desk is not deciding this from scratch")
+    print("2b. LEARNED CONSTRAINTS — the adjutant is not deciding this from scratch")
     print("=" * 78)
     best = min(r["landed"] for r in rows)
     fired: dict[str, list] = {}
     for r in rows:
         r["base"] = round(100 * best / r["landed"], 1)
-        fired[r["market"]] = desk.lessons_for(r["market"], record)
+        fired[r["market"]] = adjutant.lessons_for(r["market"], record)
         r["adjusted"], _ = apply_to_score(r["base"], fired[r["market"]])
         r["fired_ids"] = [c.id for c in fired[r["market"]]]
 
@@ -224,9 +227,9 @@ def main() -> None:
     for r in rows:
         ids = ",".join(r["fired_ids"]) if r["fired_ids"] else "—"
         flag = "" if r["adjusted"] == r["base"] else "  <- changed"
-        print(f"{desk.pantry.market_name(r['market']):<12}{r['base']:>7.1f}{ids:>10}{r['adjusted']:>10.1f}{flag}")
+        print(f"{adjutant.pantry.market_name(r['market']):<12}{r['base']:>7.1f}{ids:>10}{r['adjusted']:>10.1f}{flag}")
     fired_ids_all = {i for r in rows for i in r["fired_ids"]}
-    inactive = [c for c in desk.clauses if c.status == "active" and c.id not in fired_ids_all]
+    inactive = [c for c in adjutant.clauses if c.status == "active" and c.id not in fired_ids_all]
     for clause in inactive:
         print(f"  {clause.id} not fired — its condition does not hold for this subject")
     print()
@@ -238,28 +241,28 @@ def main() -> None:
     ranked = sorted(rows, key=lambda r: -r["adjusted"])
     winner = ranked[0]
     for r in rows:
-        verdict = desk.evaluate("D1", r["market"])
-        print(f"  {desk.pantry.market_name(r['market']):<12} D1 {verdict.status}")
+        verdict = adjutant.evaluate("D1", r["market"])
+        print(f"  {adjutant.pantry.market_name(r['market']):<12} D1 {verdict.status}")
         for reason in verdict.reasons:
             print(f"               - {reason}")
     for market in unrankable:
-        verdict = desk.evaluate("D1", market)
-        print(f"  {desk.pantry.market_name(market):<12} D1 {verdict.status}")
+        verdict = adjutant.evaluate("D1", market)
+        print(f"  {adjutant.pantry.market_name(market):<12} D1 {verdict.status}")
         for reason in verdict.reasons:
             print(f"               - {reason}")
 
     low, high = ranked[0], ranked[-1]
-    licence = desk.pantry.resolve(winner["market"], "reg.import_licence_required")
+    licence = adjutant.pantry.resolve(winner["market"], "reg.import_licence_required")
     licence_note = f"import licence: {licence.value('not sourced')}" if licence.usable else "import licence: not sourced"
     print()
-    print(f"  RECOMMEND  {desk.pantry.market_name(winner['market'])} first")
+    print(f"  RECOMMEND  {adjutant.pantry.market_name(winner['market'])} first")
     print(f"             landed cost {winner['landed']:.2f} vs {high['landed']:.2f} in "
-          f"{desk.pantry.market_name(high['market'])}, i.e. "
+          f"{adjutant.pantry.market_name(high['market'])}, i.e. "
           f"{(high['landed'] - winner['landed']) / winner['landed'] * 100:.0f}% higher to hold the same margin")
     print(f"             duty {winner['duty']:.2f}  gst {winner['gst']:.2f}  {licence_note}")
-    print(f"             duty drag in {desk.pantry.market_name(high['market'])}: {high['duty_drag_pct']:.1f}% of ex-duty landed cost")
+    print(f"             duty drag in {adjutant.pantry.market_name(high['market'])}: {high['duty_drag_pct']:.1f}% of ex-duty landed cost")
     print(f"  FLIP       if annual volume clears 2,000 cases and an importer is already secured,")
-    print(f"             {desk.pantry.market_name(high['market'])} returns as first choice: deeper on-trade, more regional HQs")
+    print(f"             {adjutant.pantry.market_name(high['market'])} returns as first choice: deeper on-trade, more regional HQs")
     print()
 
     # -- 4. the refusal -----------------------------------------------------
@@ -267,8 +270,8 @@ def main() -> None:
     print("4. D5 label_compliance — deterministic gate, refuse authority")
     print("=" * 78)
     for market in ["JP", "HK"]:
-        verdict = desk.evaluate("D5", market)
-        print(f"  {desk.pantry.market_name(market):<12} {verdict.status}")
+        verdict = adjutant.evaluate("D5", market)
+        print(f"  {adjutant.pantry.market_name(market):<12} {verdict.status}")
         for reason in verdict.reasons:
             print(f"               - {reason}")
     print("  A gate that cannot say no is a sales page, not an advisor.")
@@ -276,14 +279,14 @@ def main() -> None:
 
     # -- 5. the record ------------------------------------------------------
     record.market = winner["market"]
-    stage = desk.settle_stage(record)
+    stage = adjutant.settle_stage(record)
     record.touch(f"D1 resolved: {winner['market']} recommended", TODAY)
 
-    verdicts = desk.live_verdicts(record)
+    verdicts = adjutant.live_verdicts(record)
     for verdict in verdicts:
         for role in verdict.missing + verdict.stale:
-            owner = "client" if role in CLIENT_ROLES else "desk"
-            label = desk.post.role_labels.get(role, role)
+            owner = "client" if role in CLIENT_ROLES else "adjutant"
+            label = adjutant.post.role_labels.get(role, role)
             record.blockers.append({"role": role, "label": label, "owner": owner})
 
     lesson_blockers = blockers_from(fired[record.market])
@@ -294,19 +297,19 @@ def main() -> None:
     ]
 
     record.assumptions = list(ASSUMPTIONS)
-    market_name = desk.pantry.market_name(record.market)
+    market_name = adjutant.pantry.market_name(record.market)
     if lesson_blockers:
         # experience changes the *path*, not the advice. That is what sticking
         # with a business actually looks like: the destination holds, the first step moves.
         record.next_action = {
             "label": f"Line up a consolidation partner for a sub-container trial shipment to {market_name}",
-            "owner": "desk",
+            "owner": "adjutant",
             "due": "2026-12-19",
         }
     else:
         record.next_action = {
             "label": f"Ask two {market_name} specialist importers for a landed-cost quote at 400 cases",
-            "owner": "desk",
+            "owner": "adjutant",
             "due": "2026-12-21",
         }
     record.evidence = [
@@ -320,16 +323,19 @@ def main() -> None:
     print("=" * 78)
     print("5. GROWTH — the layer that makes this worth keeping")
     print("=" * 78)
+    # market-scoped only, so the growth report and the bench share a denominator
+    market_roles = [i.role for i in adjutant.bench(CANDIDATES[0]) if i.market_scoped]
     coverage = [
-        (desk.pantry.market_name(m), *desk.pantry.coverage(m, all_roles)) for m in CANDIDATES
+        (adjutant.pantry.market_name(m), *adjutant.pantry.coverage(m, market_roles))
+        for m in CANDIDATES
     ]
-    print(growth_report(desk.clauses, coverage))
+    print(growth_report(adjutant.clauses, coverage))
     print()
 
     print("=" * 78)
     print("6. THE BRIEF")
     print("=" * 78)
-    print(desk.brief(record, prev))
+    print(adjutant.brief(record, prev))
 
     save_record(record, RECORD_PATH)
     print()

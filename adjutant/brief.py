@@ -14,7 +14,7 @@ from .model import Post, Record
 
 def _diff(prev: dict | None, record: Record) -> list[str]:
     if not prev:
-        return ["first visit — prep already on the desk (see evidence below)"]
+        return ["first visit — prep already on the adjutant (see evidence below)"]
 
     changes = []
     if prev.get("stage") != record.stage:
@@ -50,7 +50,7 @@ def render(
     lines: list[str] = []
     add = lines.append
 
-    add(f"DESK  {post.name}  ·  {today.isoformat()}")
+    add(f"ADJUTANT  {post.name}  ·  {today.isoformat()}")
     add(f"record  {record.id}")
     add(f"subject {subject.get('label', '—')}")
     add(f"stage   {stage.id} · {stage.name}")
@@ -90,7 +90,7 @@ def render(
     if record.blockers:
         add("BLOCKERS")
         for blocker in record.blockers:
-            owner = blocker.get("owner", "desk")
+            owner = blocker.get("owner", "adjutant")
             add(f"  [{owner}] {blocker.get('label', blocker.get('role'))}")
         add("")
 

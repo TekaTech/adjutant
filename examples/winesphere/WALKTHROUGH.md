@@ -18,21 +18,21 @@ The client signs in and does not see a blank dashboard, a setup wizard, or a
 entered their assessment answers.
 
 ```
-DESK  WineSphere Export PM  ·  2026-12-14
+ADJUTANT  WineSphere Export PM  ·  2026-12-14
 record  WS-0001
 subject Redgum Hill — Barossa Shiraz 2021
 stage   A · Scan
 market  not yet chosen
 
 WHAT CHANGED
-  · first visit — prep already on the desk
+  · first visit — prep already on the adjutant
 ```
 
 > **Say this:** "Three days of work happened before you logged in. There is
 > nothing for you to set up."
 
 That first line is the retention mechanic. If they log in and nothing has moved,
-the desk reads as idle — and no amount of interface fixes that impression.
+the adjutant reads as idle — and no amount of interface fixes that impression.
 
 ---
 
@@ -40,7 +40,7 @@ the desk reads as idle — and no amount of interface fixes that impression.
 
 **Client:** "We've never exported. Where should we go first?"
 
-The desk does not rank twelve markets by vibes. It computes what the producer
+The adjutant does not rank twelve markets by vibes. It computes what the producer
 cannot do in their head, and it can only compute where the pantry has a sourced
 number.
 
@@ -64,7 +64,7 @@ FLIP       above 2,000 cases with an importer secured, Singapore returns
 > Kong has no wine duty, no GST, and no import licence for wine under 30%. That's
 > not an opinion — those are the two schedules, dated at the bottom of the screen."
 
-Note what the desk did **not** do: it did not rank Japan last. Japan is excluded,
+Note what the adjutant did **not** do: it did not rank Japan last. Japan is excluded,
 with the reason stated. Zero would be a claim. Absence is honesty.
 
 ---
@@ -83,7 +83,7 @@ Singapore D1 DEGRADED
 > take 400 cases at that price, the recommendation flips and I'll say so. Send me
 > their terms and I'll re-run it."
 
-The desk never argues with the client. It states the condition under which the
+The adjutant never argues with the client. It states the condition under which the
 client is right, and where the evidence would have to come from. That is what
 makes it usable in a meeting where the client has their own opinions.
 
@@ -112,7 +112,7 @@ something.
 
 ## Minute 8 — a week later, the path changes
 
-The client comes back. Same record, one new lesson on the desk.
+The client comes back. Same record, one new lesson on the adjutant.
 
 ```
 2b. LEARNED CONSTRAINTS
@@ -122,7 +122,7 @@ Singapore      84.4         —      84.4
 
 NEXT ACTION
   → Line up a consolidation partner for a sub-container trial shipment to Hong Kong
-    owner: desk   due: 2026-12-19
+    owner: adjutant   due: 2026-12-19
 
 LESSONS APPLIED
   L-0001  Below 500 cases, a first landing in Hong Kong needs a consolidation
@@ -134,7 +134,7 @@ LESSONS APPLIED
 > need a consolidator before you approach an importer. Last month I'd have told
 > you to email importers, and you'd have been ignored."
 
-And the desk says how sure it is, and what would prove it wrong:
+And the adjutant says how sure it is, and what would prove it wrong:
 
 ```
 L-0001  hypothesis  confidence 0.75  precision 1.00
@@ -152,7 +152,7 @@ change its mind again.
 Not a report. A record with state:
 
 - **stage** B · Qualify — inferred, never selected
-- **blockers**, each owned by either the desk or the client
+- **blockers**, each owned by either the adjutant or the client
 - **assumptions** in one line each, editable in one tap
 - **one next action**, with an owner and a date
 - **questions** attached to the decisions they would change
@@ -161,7 +161,7 @@ Not a report. A record with state:
 
 ## Why this is not a chatbot
 
-| Chatbot | Desk |
+| Chatbot | Adjutant |
 |---|---|
 | answers what you ask | advances what is open |
 | states rates from memory | refuses without a dated source |
@@ -175,10 +175,10 @@ Not a report. A record with state:
 
 If you only get one shot:
 
-1. Log in. Point at "prep already on the desk." *(20s)*
+1. Log in. Point at "prep already on the adjutant." *(20s)*
 2. Ask "which market first?" Show the two-row landed-cost table. *(90s)*
 3. Say the Singapore number out loud: 19% more to hold the same margin. *(30s)*
-4. Ask the desk for Japan's duty. Let it refuse. *(60s)*
+4. Ask the adjutant for Japan's duty. Let it refuse. *(60s)*
 5. Show the lesson that changed the next action. *(90s)*
 6. Stop. Do not show the pantry, the YAML, or the schema. *(—)*
 

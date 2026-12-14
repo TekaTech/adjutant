@@ -95,7 +95,7 @@ fact that lies about its freshness.
   exit_note: the market is viable and no blocking unknown remains
 ```
 
-`requires` is evaluated against observed flags. The desk picks the **last** stage
+`requires` is evaluated against observed flags. The adjutant picks the **last** stage
 whose requirements are all satisfied. Stages are ordered; they are not a funnel
 graph and not a user selection.
 
@@ -114,14 +114,14 @@ One per unit of work. The only object that persists.
   "market": "HK",
   "stage": "B",
   "evidence": [{"role": "duty.excise_per_l_alcohol", "market": "HK", "status": "current"}],
-  "blockers": [{"role": "trade.importer_count", "label": "shortlist of importers", "owner": "desk"}],
+  "blockers": [{"role": "trade.importer_count", "label": "shortlist of importers", "owner": "adjutant"}],
   "assumptions": ["FX AUD→SGD 0.87"],
-  "next_action": {"label": "Ask two HK importers for a quote", "owner": "desk", "due": "2026-12-21"},
+  "next_action": {"label": "Ask two HK importers for a quote", "owner": "adjutant", "due": "2026-12-21"},
   "history": [{"date": "2026-12-14", "note": "D1 resolved: HK recommended"}]
 }
 ```
 
-Blockers carry an **owner**: `desk` (the role must source it) or `client` (only
+Blockers carry an **owner**: `adjutant` (the role must source it) or `client` (only
 they know it). This is the difference between a task list and an interrogation.
 
 Assumptions are first-class and editable. A wrong-but-editable assumption costs
@@ -133,7 +133,7 @@ one tap; a wrong-but-hidden one costs the engagement.
 
 Rendered, not stored. It reports **change**, never a full state dump.
 
-- first visit → "prep already on the desk"
+- first visit → "prep already on the adjutant"
 - nothing moved → "no change worth your attention"
 - otherwise → stage, market, blockers opened and cleared, next action
 
@@ -156,7 +156,7 @@ Rules:
 
 - `blocking` if a live decision is BLOCK or REFUSE without it
 - `enriching` if a live decision merely DEGRADED
-- asked once; an unanswered question is promoted to an assumption, and the desk
+- asked once; an unanswered question is promoted to an assumption, and the adjutant
   stops raising it
 - never ask for what the pantry can supply
 

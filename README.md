@@ -1,4 +1,4 @@
-# Desk
+# Adjutant
 
 ### Every business gets a task force on day one.
 
@@ -12,7 +12,7 @@ Every tool you open asks you to fill in a profile before it will help. Forty
 fields, a getting-started tour, and a dashboard that stays empty until you do the
 work the tool was supposed to do.
 
-Desk doesn't. It opens a record, and starts.
+Adjutant doesn't. It opens a record, and starts.
 
 By the time you sign in, someone has costed two markets, excluded a third because
 nobody had a sourced rate for it, and written down exactly what it needs from you:
@@ -27,7 +27,7 @@ accountable for it.
 
 That difference is not branding. It is the whole architecture:
 
-| A task force has | Desk has | What it prevents |
+| A task force has | Adjutant has | What it prevents |
 |---|---|---|
 | a **mission** | a mandate, expressed as decisions | wandering |
 | **rules of engagement** | `act` / `ask` / `refuse` per decision | overreach |
@@ -38,7 +38,67 @@ That difference is not branding. It is the whole architecture:
 
 Most agent frameworks answer *"what can it do?"*
 
-Desk answers *"what is it allowed to decide, and when must it refuse?"*
+Adjutant answers *"what is it allowed to decide, and when must it refuse?"*
+
+---
+
+## Tool calls are a commodity. Preparation is not.
+
+Every framework now ships the same thing: a list of tools. Retrieval, browsing,
+code execution, a CRM connector, an invoice reader. Calling a tool is not the
+hard part, and it is not where quality comes from.
+
+The hard part is what happens one second after the tool returns:
+
+- a rate came back — sourced, or scraped? dated, or from a cached page?
+- the rule you are about to apply — is it the current one, in this market?
+- two official sources disagree by 12% — which one, and by what authority?
+
+None of that is a capability problem. It is a preparation problem. And when it
+is unresolved, the correct move is not a slightly worse answer. It is no answer,
+plus the single question that would unblock it.
+
+So preparation is a step here, not an attitude. Before any number is computed,
+the adjutant renders the bench — every ingredient a live decision needs, the
+decision it unlocks, and how the gap would be closed:
+
+```
+Singapore    2/7 usable   stale 0   absent 5   (+2 held by the client)
+   price.retail_band        unlocks D4,D6   no source on file for target shelf price
+   reg.labelling_requirements  unlocks D5,D8   no source on file for back-label wording
+   trade.importer_count     unlocks D2,D3   no source on file for shortlist of importers
+Hong Kong    3/7 usable   stale 0   absent 4   (+2 held by the client)
+Japan        0/7 usable   stale 0   absent 7   (+2 held by the client)
+   duty.excise_per_l_alcohol   unlocks D1,D6   Japan levies wine tax per litre on a tiered schedule. Not modelled yet.
+```
+
+Four states, and deliberately no fifth one called "roughly right":
+
+| State | Meaning | What the adjutant may do |
+|---|---|---|
+| **have** | sourced, dated, inside its freshness window | use it |
+| **stale** | it existed, and it expired | ask for a refresh; block any deterministic gate |
+| **absent** | known to be unknown, with the shape of the hole recorded | refuse, and name what would fill it |
+| **contested** | two sources disagree | surface both, never average |
+
+A percentage would destroy this. "78% complete" invites a model to proceed at
+78%. "Absent, and it blocks D5" does not.
+
+Two invariants keep it honest, and both are enforced in code rather than
+promised in a doc:
+
+- **every ingredient is stamped with the decision it unlocks** — an ingredient
+  that unlocks nothing is clutter, not preparation;
+- **the pantry may not hold facts no decision asks for** — `orphans()` counts
+  them, and the demo prints `pantry rows no decision asks for: 0`.
+
+This is why the run above can say *cannot enter the arithmetic* about Japan and
+mean it. The tool worked. The ingredient was not there. A framework that cannot
+tell those two situations apart will always sound confident, and be wrong in the
+same breath.
+
+The tools still matter — they are how an absent row becomes a present one. The
+point is narrower and harder to fake: **a tool call is not evidence.**
 
 ---
 
@@ -162,13 +222,13 @@ The full session, written the way it actually goes, is in
 
 ## Growth
 
-A desk that never changes is a calculator. A desk that changes silently is worse.
+An adjutant that never changes is a calculator. An adjutant that changes silently is worse.
 Four kinds of growth, ordered by blast radius, each with the authority it deserves:
 
 | Kind | Changes | Who |
 |---|---|---|
-| pantry | facts accumulate and get dated | the desk, alone |
-| clause memory | a learned constraint on one decision | the desk, surfaced every fire |
+| pantry | facts accumulate and get dated | the adjutant, alone |
+| clause memory | a learned constraint on one decision | the adjutant, surfaced every fire |
 | precedent | resolved records become cases | read-only |
 | post evolution | the decision set itself | **human ratification only** |
 
@@ -190,11 +250,12 @@ reasoning in [`spec/02-growth.md`](spec/02-growth.md).
 ## Structure
 
 ```
-desk/
-├── spec/                     the rules, the object model, growth
-├── desk/                     the runtime — domain-free, knowable in one sitting
+adjutant/                     the repository
+├── spec/                     the rules, the object model, preparation, growth
+├── adjutant/                 the runtime — domain-free, knowable in one sitting
 │   ├── model.py              Post, Decision, Fact, Stage, Record
 │   ├── pantry.py             dated claims, freshness, subject overlay
+│   ├── prep.py               the bench: ingredients, states, what each unlocks
 │   ├── gate.py               what a decision may do right now
 │   ├── stage.py              stage inference from prerequisites
 │   ├── learn.py              clauses, confidence, retirement
@@ -204,14 +265,15 @@ desk/
 │   ├── winesphere/           the reference implementation (read this one)
 │   │   ├── post/             8 decisions, 4 stages
 │   │   ├── pantry/           SG, HK, and a deliberately empty JP
-│   │   ├── learned/          what this desk concluded, and how sure it is
+│   │   ├── learned/          what this adjutant concluded, and how sure it is
 │   │   ├── WALKTHROUGH.md    the session, start to finish
 │   │   └── run.py
 │   └── distributor/          proof the runtime is industry-free (~90 lines)
+├── site/index.html           the narrative page, same story as this README
 └── out/records/
 ```
 
-Nothing under `desk/` mentions wine, duty, importers, or cases. That is the claim,
+Nothing under `adjutant/` mentions wine, duty, importers, or cases. That is the claim,
 and it is checkable with a grep.
 
 ---
@@ -221,7 +283,7 @@ and it is checkable with a grep.
 **`examples/winesphere/`** — the reference implementation. A winery's export PM:
 eight decisions from market selection to shipment release, four stages, a pantry
 with two real markets and one deliberately empty one, and a learning layer with two
-live clauses and one retired one. This is what a finished desk looks like.
+live clauses and one retired one. This is what a finished adjutant looks like.
 
 **`examples/distributor/`** — the same runtime, a different industry, about ninety
 lines of YAML. A hand-tool brand choosing between Malaysia and Vietnam. No wine, no
@@ -237,7 +299,7 @@ configuration.**
 
 - Not a chat interface. Conversation is one input channel, never the interface.
 - Not an orchestration library. It composes with whatever runtime you already use.
-- Not a model. Replace the model and the desk still works, which is the point.
+- Not a model. Replace the model and the adjutant still works, which is the point.
 - Not autonomous. Every irreversible decision routes to a human by design.
 
 ---
@@ -265,7 +327,7 @@ reading.
 
 ## Roadmap
 
-- [ ] `desk validate` — fail a post whose decisions reference unlabelled facts
+- [ ] `adjutant validate` — fail a post whose decisions reference unlabelled facts
 - [ ] pantry freshness CI — a stale rate fails the build, not the meeting
 - [ ] **close the learning loop** — outcome in → clause proposed → confidence moved,
       with a human ratifying anything that touches the post
@@ -275,7 +337,7 @@ reading.
 
 ---
 
-## When not to build a desk
+## When not to build an adjutant
 
 Build a tool or a report instead if any of these is false:
 
